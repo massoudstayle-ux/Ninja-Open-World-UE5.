@@ -31,3 +31,5 @@ The repository organization and initial documentation are in place. A runnable U
 See [the project plan](Docs/PROJECT_PLAN.md) for the next development steps.
 
 For the current phone-only workflow and its limitations, see [Android-only development workflow](Docs/ANDROID_ONLY_WORKFLOW.md).
+
+For the planned combat states, combo rules, damage handling, and mobile combat controls, see [Combat System Design](Docs/COMBAT_SYSTEM_DESIGN.md). This is a design specification and has not yet been implemented or tested in Unreal Editor.
