@@ -1,0 +1,54 @@
+name: Inspect Animation Library ZIP
+
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-animation-library.yml"
+      - "Universal Animation Library 2[Standard].zip"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Inspect ZIP structure
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, BadZipFile
+          from collections import Counter
+          import json
+
+          archive = Path("Universal Animation Library 2[Standard].zip")
+          output = Path("animation-library-report")
+          output.mkdir(exist_ok=True)
+          report = ["# Animation Library Archive Inspection", ""]
+          report += [f"- Archive: `{archive.name}`", f"- Size: {archive.stat().st_size:,} bytes", ""]
+          try:
+              with ZipFile(archive) as z:
+                  bad = z.testzip()
+                  names = [i for i in z.infolist() if not i.is_dir()]
+                  counts = Counter(Path(i.filename).suffix.lower() or "[no extension]" for i in names)
+                  report += [f"- ZIP integrity: {'PASS' if bad is None else 'FAIL at ' + bad}",
+                             f"- Files: {len(names)}", "", "## File types", ""]
+                  report += [f"- {ext}: {count}" for ext, count in sorted(counts.items())]
+                  report += ["", "## File listing", ""]
+                  report += [f"- `{i.filename}` ({i.file_size:,} bytes)" for i in names]
+          except (BadZipFile, OSError) as e:
+              report += [f"- ZIP inspection failed: {e}"]
+              raise
+          (output / "ANIMATION_LIBRARY_ARCHIVE_REPORT.md").write_text("\n".join(report) + "\n")
+          print("\n".join(report))
+          PY
+      - name: Upload inspection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: animation-library-inspection
+          path: animation-library-report/ANIMATION_LIBRARY_ARCHIVE_REPORT.md
+          if-no-files-found: error
