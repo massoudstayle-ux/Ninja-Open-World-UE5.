@@ -46,4 +46,4 @@ Build an original open-world ninja action game prototype in Unreal Engine 5, wit
 - GitHub stores the project files but does not replace the Unreal Editor or provide a free interactive GPU workstation.
 
 ## Current status
-Repository organization has started. No Unreal Editor import, build, or gameplay test has been performed yet.
+Repository organization and source-asset inspection documentation are in place. The player and animation library have been structurally inspected outside Unreal, but no Unreal Editor import, IK retargeting, build, visual preview, or gameplay test has been performed. Android touch controls are documented as a design specification only; no UMG or Enhanced Input assets have been created.
