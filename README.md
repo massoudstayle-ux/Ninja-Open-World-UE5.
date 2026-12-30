@@ -29,3 +29,5 @@ Git LFS attributes are configured for common Unreal and 3D binary assets. This a
 The repository organization and initial documentation are in place. A runnable Unreal project has not yet been generated, imported, built, or tested in Unreal Editor. The exact Unreal Engine version must be confirmed before creating the project descriptor.
 
 See [the project plan](Docs/PROJECT_PLAN.md) for the next development steps.
+
+For the current phone-only workflow and its limitations, see [Android-only development workflow](Docs/ANDROID_ONLY_WORKFLOW.md).
